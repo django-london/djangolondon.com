@@ -1,7 +1,7 @@
 title = "Django Quiz 4"
 date = 2020-01-15
 description = """
-The quiz from our January 2020 meetup, a month late for the usual December slot, presented by [Adam Johnson](/speakers/adam-johnson/).
+Presented by [Adam Johnson](/speakers/adam-johnson/), a month late for the usual December slot.
 Questions refer to the time of the meetup.
 Originally posted [on Adam’s blog](https://adamj.eu/tech/2020/01/20/django-quiz-4/).
 """

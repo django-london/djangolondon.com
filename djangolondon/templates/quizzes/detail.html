@@ -3,6 +3,9 @@
 
 {% block main %}
 <h2>{{ quiz.title }}</h2>
+{% if meetup %}
+<p>Played at the <a href=/meetups/{{ meetup.date|date:"Y-m-d" }}/>{{ meetup.date|date:"F Y" }} meetup</a>.</p>
+{% endif %}
 {% if quiz.description %}
 <div class=flow>{{ quiz.description|markdown }}</div>
 {% endif %}

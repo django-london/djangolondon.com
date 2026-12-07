@@ -695,6 +695,24 @@ class QuizDetailTests(QuizTestCase):
         # The answers stay hidden until the end.
         assert "the ORM</strong>" not in response.text
 
+    def test_meetup_link(self):
+        Meetup.objects.create(
+            title="Django London December 2026",
+            date=dt.datetime(2026, 12, 8, 18, 30, tzinfo=dt.UTC),
+        )
+
+        response = self.client.get("/quizzes/quiz-2026/")
+
+        assert (
+            "Played at the <a href=/meetups/2026-12-08/>December 2026 meetup</a>."
+            in response.text
+        )
+
+    def test_no_meetup(self):
+        response = self.client.get("/quizzes/quiz-2026/")
+
+        assert "Played at" not in response.text
+
     def test_not_found(self):
         response = self.client.get("/quizzes/does-not-exist/")
 

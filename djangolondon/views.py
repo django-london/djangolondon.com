@@ -373,6 +373,8 @@ def quiz_detail(request: HttpRequest, slug: str) -> HttpResponse:
         if request.htmx:
             return render(request, "quizzes/self_play.html", context)
 
+    # Quizzes are played at meetups, so a quiz’s date finds its meetup.
+    context["meetup"] = Meetup.objects.filter(date__date=quiz.date).first()
     return render(request, "quizzes/detail.html", context)
 
 
