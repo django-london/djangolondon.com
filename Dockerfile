@@ -6,7 +6,7 @@ COPY --from=litestream/litestream:latest /usr/local/bin/litestream /usr/local/bi
 WORKDIR /app
 
 ENV PYTHONUNBUFFERED=1 \
-    UV_COMPILE_BYTECODE=0 \
+    UV_COMPILE_BYTECODE=1 \
     UV_LINK_MODE=copy \
     UV_PYTHON_PREFERENCE=only-system
 
