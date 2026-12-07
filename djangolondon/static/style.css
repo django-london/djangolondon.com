@@ -714,6 +714,8 @@ label.quiz-choice {
 }
 
 .quiz-screen h1.quiz-question-text {
+  /* Close under the progress line above it. */
+  --flow-space: 0.3em;
   font-size: 1.8em;
   line-height: 1.2;
 }
@@ -777,11 +779,15 @@ label.quiz-choice {
   font-size: 1.2em;
 }
 
+/* Explanations can have code examples, so they are set tighter than the rest
+   of the screen, to keep the quizmaster’s buttons on it. */
 .quiz-explanation {
+  --flow-space: 0.6em;
   max-width: 60ch;
   margin-inline: auto;
   text-align: start;
   font-size: 0.85em;
+  line-height: 1.5;
 
   & code {
     overflow-wrap: anywhere;
@@ -792,6 +798,7 @@ label.quiz-choice {
     border-radius: 0.2em;
     background: rgb(0 0 0 / 0.25);
     font-size: 0.85em;
+    line-height: 1.35;
   }
 }
 
@@ -853,13 +860,25 @@ label.quiz-choice {
 .quiz-higher-tiers {
   padding-inline-start: 0;
   font-size: 0.9em;
+  line-height: 1.4;
   opacity: 0.8;
+
+  /* A line per score, so these can stack up by the end. */
+  & li + li {
+    margin-block-start: 0;
+  }
 }
 
+/* Pinned to the bottom of the screen when a long explanation runs past it, so
+   the quizmaster never has to scroll to move on. */
 .quiz-controls {
+  position: sticky;
+  bottom: 0;
   display: flex;
   gap: 0.6em;
   align-items: end;
+  padding-block: 0.6em;
+  background: var(--color-django-green);
 
   & form {
     flex: 1;
