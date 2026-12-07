@@ -330,8 +330,10 @@ def prize_voucher(request: HttpRequest, pk: int) -> HttpResponse:
 
 
 def quiz_list(request: HttpRequest) -> HttpResponse:
-    quizzes = Quiz.objects.filter(published=True).annotate(
-        question_count=Count("questions")
+    quizzes = (
+        Quiz.objects.filter(published=True)
+        .annotate(question_count=Count("questions"))
+        .order_by("-date")
     )
     return render(
         request,
