@@ -1,0 +1,9 @@
+title = "Django London Meetup December"
+date = 2026-12-09T18:15:00+00:00
+meetup_url = "https://www.meetup.com/djangolondon/events/317499752/"
+
+[[talks]]
+title = "Navigating the Job Market"
+description = "A process and checklist to help you start, navigate, and complete your job search. We will cover identifying and prioritising, sharpening your toolkit, searching and applying, new and old methods, community and network benefits, and tips and questions."
+
+speakers = ["josh-o-brien"]
