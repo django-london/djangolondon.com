@@ -1,4 +1,5 @@
 import datetime as dt
+import functools
 from http import HTTPStatus
 from io import BytesIO
 from itertools import groupby
@@ -246,6 +247,7 @@ def _screen_context(draw: PrizeDraw) -> dict:
     }
 
 
+@functools.lru_cache(maxsize=16)
 def _qr_svg(url: str) -> str:
     svg = segno.make(url, error="m").svg_inline(
         scale=8,
@@ -262,6 +264,7 @@ def _screen_response(request: HttpRequest, draw: PrizeDraw) -> HttpResponse:
     return render(request, "prize_draws/screen_status.html", _screen_context(draw))
 
 
+@transaction.non_atomic_requests
 @staff_member_required
 @require_GET
 def prize_draw_screen(request: HttpRequest, slug: str) -> HttpResponse:
@@ -279,6 +282,7 @@ def prize_draw_screen(request: HttpRequest, slug: str) -> HttpResponse:
     )
 
 
+@transaction.non_atomic_requests
 @staff_member_required
 @require_GET
 def prize_draw_screen_status(request: HttpRequest, slug: str) -> HttpResponse:
@@ -473,28 +477,35 @@ def quiz_live_join(request: HttpRequest, slug: str) -> HttpResponse:
     )
 
 
+@transaction.non_atomic_requests
 @require_POST
 def quiz_live_answer(request: HttpRequest, slug: str) -> HttpResponse:
-    quiz = get_object_or_404(Quiz, slug=slug)
-    if not request.htmx:
-        return redirect(f"/quizzes/{quiz.slug}/live/")
+    # Every phone answers within a few seconds of each other, so take the
+    # database’s write lock only to check the step and save, not to render.
+    with transaction.atomic():
+        quiz = get_object_or_404(Quiz, slug=slug)
+        if not request.htmx:
+            return redirect(f"/quizzes/{quiz.slug}/live/")
 
-    player = _get_player(request, quiz)
-    live = LiveQuiz.load_for_player(quiz, player)
-    question = live.question
-    # The question is checked against the one on the player’s phone, so that a
-    # tap that lands just after the quizmaster moves on does not count as an
-    # answer to the next question.
-    if (
-        player is not None
-        and live.phase == live_quiz.QUESTION
-        and request.POST.get("question") == str(question.pk)
-        and (choice := request.POST.get("choice")) in dict(question.choices())
-    ):
-        Answer.objects.update_or_create(
-            player=player, question=question, defaults={"choice": choice}
-        )
-        live.choices[player.pk][question.pk] = choice
+        player = _get_player(request, quiz)
+        live = LiveQuiz.load_for_player(quiz, player)
+        question = live.question
+        # The question is checked against the one on the player’s phone, so
+        # that a tap that lands just after the quizmaster moves on does not
+        # count as an answer to the next question.
+        if (
+            player is not None
+            and live.phase == live_quiz.QUESTION
+            and request.POST.get("question") == str(question.pk)
+            and (choice := request.POST.get("choice")) in dict(question.choices())
+        ):
+            Answer.objects.bulk_create(
+                [Answer(player=player, question=question, choice=choice)],
+                update_conflicts=True,
+                unique_fields=["player", "question"],
+                update_fields=["choice", "answered_at"],
+            )
+            live.choices[player.pk][question.pk] = choice
     return _player_response(request, quiz, player, live)
 
 
@@ -524,6 +535,7 @@ def _posted_step(request: HttpRequest) -> int | None:
         return None
 
 
+@transaction.non_atomic_requests
 @staff_member_required
 @require_GET
 def quiz_screen(request: HttpRequest, slug: str) -> HttpResponse:
@@ -535,6 +547,7 @@ def quiz_screen(request: HttpRequest, slug: str) -> HttpResponse:
     )
 
 
+@transaction.non_atomic_requests
 @staff_member_required
 @require_GET
 def quiz_screen_status(request: HttpRequest, slug: str) -> HttpResponse:
