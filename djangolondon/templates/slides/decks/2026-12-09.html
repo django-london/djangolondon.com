@@ -1,0 +1,319 @@
+{% extends "slides/base.html" %}
+{% load static %}
+
+{% block slides %}
+<section>
+    <img src="{% static 'slides/img/django-london.svg' %}"
+         style="width: 40%;
+                background: none"
+         alt="Django London"
+         class=plain>
+    <h2>December 2026</h2>
+    <h2>Introduction at 19:15!</h2>
+</section>
+
+<section>
+    <h1>👋 Welcome All!</h1>
+</section>
+
+<section>
+    <h1>Code of conduct</h1>
+    <h2>😃 Be Awesome to Each Other</h2>
+    <p>
+        The mission of Django London is to provide a fun, welcoming and
+        professional environment for a diverse group of people.
+    </p>
+    <img src="{% static 'slides/img/qr-code-of-conduct.svg' %}"
+         style="width: 20%"
+         alt="QR code for djangolondon.com/code-of-conduct">
+    <p>
+        <a href=https://djangolondon.com/code-of-conduct/>djangolondon.com/code-of-conduct</a>
+    </p>
+</section>
+
+<section>
+    <h1>Sponsorship</h1>
+    <p>Tonight's meetup is kindly sponsored by:</p>
+    <ul>
+        <li><strong>Octopus Energy</strong></li>
+        <li><strong>Kraken Tech</strong></li>
+        <li><strong>Jetbrains</strong></li>
+    </ul>
+</section>
+
+<section>
+    <img src="{% static 'slides/img/octopus.svg' %}"
+         style="width: 60%;
+                background: none"
+         alt="Octopus Energy"
+         class=plain>
+    <p>
+        <em>Britain's most awarded energy supplier, and one of Europe's leading investors in green energy. Not only a supplier, Octopus Energy Generation now creates enough electricity to power 2.8 million homes, and more than 50,000 Octopus Electric Vehicles are on the road around the UK.</em>
+    </p>
+    <p>
+        <a href=https://octopus.energy/careers>octopus.energy/careers</a>
+    </p>
+</section>
+
+<section>
+    <img src="{% static 'slides/img/02-kraken-logo-secondary-2022-RGB-transparent.png' %}"
+         style="width: 60%;
+                border-radius: 10px;
+                background: none"
+         alt="Kraken Tech"
+         class=plain>
+    <p>
+        <em>
+            Kraken is a global operating system for energy and utilities, built with Django,
+            that accelerates the energy transition and drives down the cost of green energy.
+        </em>
+    </p>
+    <p>
+        <a href=https://kraken.tech/jobs>kraken.tech/jobs</a>
+    </p>
+</section>
+
+<section>
+    <img src="{% static 'slides/img/jetbrains.svg' %}"
+         style="width: 60%;
+                background: none"
+         alt=Jetbrains
+         class=plain>
+    <p>
+        <em>Pro tools created with {developers}, teams, and businesses in mind.</em>
+    </p>
+    <p>(They make PyCharm.)</p>
+</section>
+
+<section>
+    <h1>📋 Today's Schedule</h1>
+    <h2>📰 News</h2>
+    <h2>📅 Events</h2>
+    <h2>🎤 Talks</h2>
+    <h2>🤔 Quiz</h2>
+    <h2>💬 Open Discussion</h2>
+</section>
+
+<section>
+    <h1>📰 News</h1>
+    <p>
+        <strong>Django News</strong>, a weekly newsletter on all things Django.
+    </p>
+    <p>
+        <a href=https://django-news.com>django-news.com</a>
+    </p>
+</section>
+
+<section>
+    <h2>🔒 Django security releases</h2>
+    <ul>
+        <li>
+            <strong>November 3</strong>: 6.1.3, 6.0.10, 5.2.19
+            <br>
+            <small>Six CVEs, three in GeoDjango</small>
+        </li>
+        <li>
+            <strong>December 2</strong>: 6.1.4, 6.0.11, 5.2.20
+            <br>
+            <small>Seven fixes, two rated high: RCE via <code>RasterField</code>, SQL injection in <code>range</code> and <code>in</code> lookups</small>
+        </li>
+    </ul>
+    <p><em>Upgrade now!</em></p>
+    <p>
+        <a href=https://www.djangoproject.com/weblog/2026/dec/02/security-releases/>djangoproject.com/weblog</a>
+    </p>
+</section>
+
+<section>
+    <h2>🕯️ Tim Peters, 1952–2026</h2>
+    <ul>
+        <li>Author of the Zen of Python (PEP 20)</li>
+        <li>Gave us Timsort, Python’s sorting algorithm</li>
+        <li>As “Timbot”, answered countless questions and set the tone for early core development</li>
+    </ul>
+    <p>
+        <a href=https://discuss.python.org/t/in-memoriam-tim-peters-1952-2026/110028>discuss.python.org</a>
+    </p>
+</section>
+
+<section>
+    <h2>👋 DSF’s first Executive Director</h2>
+    <p>December 1, 2026</p>
+    <p>Welcome <strong>Paola Ferrario</strong>!</p>
+    <p>
+        <a href=https://www.djangoproject.com/weblog/2026/dec/01/welcome-our-executive-director/>djangoproject.com/weblog</a>
+    </p>
+</section>
+
+<section>
+    <h2>🏆 Malcolm Tredinnick Memorial Prize</h2>
+    <p>Awarded to <strong>Raffaella Suardini</strong></p>
+    <p>
+        Djangonaut Space admin, and contributor to Django News
+    </p>
+    <p>
+        <a href=https://www.djangoproject.com/weblog/2026/nov/19/malcolm-prize-awarded-to-raffaella-suardini/>djangoproject.com/weblog</a>
+    </p>
+</section>
+
+<section>
+    <h2>🏛️ DSF updates</h2>
+    <ul>
+        <li>
+            <strong>2027 Board election</strong>: five of seven seats open; nominations closed December 7, voting next
+        </li>
+        <li>
+            <strong>GSoC 2027</strong>: call for mentors and projects, now including third-party packages like django-stubs and Django Debug Toolbar
+        </li>
+    </ul>
+</section>
+
+<section>
+    <h2>🔮 Coming in Django 6.2</h2>
+    <p>Feature freeze in mid-January</p>
+    <ul>
+        <li>HTTP <code>QUERY</code> method support</li>
+        <li>Template tags can span multiple lines</li>
+        <li><code>django</code> is the new name for <code>django-admin</code></li>
+        <li>Nested exceptions from exception groups on the debug page</li>
+        <li>Last X.Y release, the one after will be <strong>Django 2028</strong></li>
+    </ul>
+</section>
+
+<section>
+    <h2>🦀 ty 1.0</h2>
+    <ul>
+        <li>Astral’s Rust-based type checker and language server</li>
+        <li>Production-ready, with <strong>built-in Django support</strong></li>
+    </ul>
+    <p><code>uv tool install ty@latest</code></p>
+    <p>
+        <a href=https://astral.sh/blog/ty-1.0>astral.sh/blog/ty-1.0</a>
+    </p>
+</section>
+
+<section>
+    <h2>🐘 PostgreSQL 19</h2>
+    <p>November 19, 2026</p>
+    <ul>
+        <li><code>REPACK</code> replaces <code>VACUUM FULL</code> and <code>CLUSTER</code></li>
+        <li>Logical replication changes no longer need a restart</li>
+        <li><code>standard_conforming_strings</code> now forced on: check before upgrading!</li>
+    </ul>
+    <p>
+        <a href=https://www.postgresql.org/docs/release/19.0/>postgresql.org/docs/release/19.0</a>
+    </p>
+</section>
+
+<section>
+    <h2>📦 Ecosystem</h2>
+    <ul>
+        <li><strong>Wagtail 8.1</strong>: improved API built on Django Ninja, agent-ready tools, SEO checks</li>
+        <li><strong>Python 3.16.0a2</strong>: <code>uuid4()</code> and <code>uuid7()</code> 15–30x faster</li>
+        <li><strong>PyPI</strong>: new Security tab showing release provenance</li>
+        <li><strong>FOSS Fridays</strong>: weekly live code review on the Django Discord, <a href=https://foss-fridays.com>foss-fridays.com</a></li>
+    </ul>
+</section>
+
+<section>
+    <h1>📅 Events</h1>
+</section>
+
+<section>
+    <h2>🇧🇪 FOSDEM 2027</h2>
+    <p>January 30-31, 2027</p>
+    <p>Brussels</p>
+    <p>
+        <a href=https://fosdem.org/>fosdem.org</a>
+    </p>
+</section>
+
+<section>
+    <h2>🇦🇹 DjangoCon Europe 2027</h2>
+    <p>February 17-21, 2027</p>
+    <p>Innsbruck</p>
+    <p>Tickets on sale!</p>
+    <p>
+        <a href=https://2027.djangocon.eu/>2027.djangocon.eu</a>
+    </p>
+</section>
+
+<section>
+    <h2>🚣 Django on the Cam</h2>
+    <p>April 14-16, 2027</p>
+    <p>Cambridge, hosted by Arm</p>
+    <p>A Django sprint event in the style of <a href=https://djangomed.eu>Django on the Med</a></p>
+    <p>Tickets coming soon; volunteers wanted now!</p>
+    <p>
+        <a href=https://softwarecrafts.co.uk/100-words/day-315>softwarecrafts.co.uk/100-words/day-315</a>
+    </p>
+</section>
+
+<section>
+    <h2>🇺🇸 PyCon US 2027</h2>
+    <p>May 12-18, 2027</p>
+    <p>Long Beach, California</p>
+    <p>Call for proposals closes December 19</p>
+    <p>
+        <a href=https://pycon.blogspot.com/2026/11/pycon-us-2027-call-for-proposals-now.html>pycon.blogspot.com</a>
+    </p>
+</section>
+
+<section>
+    <h1>🎤 Talks</h1>
+
+    <h3>Navigating the Job Market</h3>
+    <p><strong>Josh O’Brien</strong></p>
+</section>
+
+<section>
+    <h1>🤔 Quiz</h1>
+    <p><em>A tradition since 2016</em></p>
+    <p>Twelve questions.</p>
+    <p>A pile of prizes.</p>
+    <p>Loads of fun!</p>
+</section>
+
+<section>
+    <h1>🎨 Sticker table</h1>
+    <p>Free Django-related stickers for you.</p>
+    <p>
+        <em>Take a sticker, leave a sticker.</em>
+    </p>
+</section>
+
+<section>
+    <h2>Want to give a talk? 🤔</h2>
+    <p>
+        <em>All levels welcome, on any topic related to Django.</em>
+    </p>
+    <img src="{% static 'slides/img/qr-speaker-form-2026.svg' %}" style="width: 40%">
+    <p>Also linked on social networks, or talk to us!</p>
+</section>
+
+<section style="text-align: left">
+    <h1>Links</h1>
+    <p>
+        Website: <a href=https://djangolondon.com>djangolondon.com</a>
+    </p>
+    <p>
+        Mastodon:
+        <a href=https://fosstodon.org/@djangolondon>@djangolondon@fosstodon.org</a>
+    </p>
+    <p>
+        Bluesky: <a href=https://bsky.app/profile/djangolondon.com>@djangolondon.com</a>
+    </p>
+    <p>
+        LinkedIn:
+        <a href=https://www.linkedin.com/company/djangolondon>Django London</a>
+    </p>
+    <p>
+        Github:
+        <a href=https://github.com/djangolondon/>github.com/djangolondon</a>
+    </p>
+    <p>
+        Open Collective:
+        <a href=https://opencollective.com/the-london-django-meetup-group/>opencollective.com/the-london-django-meetup-group</a>
+    </p>
+</section>
+{% endblock %}
