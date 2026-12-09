@@ -281,6 +281,21 @@ class LoadQuizTests(TestCase):
         assert q1.explanation == "It’s a framework."
         assert q2.answer == "b"
 
+    def test_creates_not_imported(self):
+        quiz = load_quiz("test-quiz", self.data(), imported=False)
+
+        assert not quiz.imported
+        # Not yet played, so the answers stay secret.
+        assert not quiz.published
+
+    def test_adopts_uploaded_quiz(self):
+        load_quiz("test-quiz", self.data(), imported=False)
+
+        quiz = load_quiz("test-quiz", self.data())
+
+        assert quiz.imported
+        assert not quiz.published
+
     def test_updates_in_place(self):
         quiz = load_quiz("test-quiz", self.data())
         question = quiz.questions.first()
