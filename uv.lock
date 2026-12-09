@@ -112,6 +112,20 @@ wheels = [
 ]
 
 [[package]]
+name = "django-http-compression"
+version = "1.5.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "asgiref" },
+    { name = "django" },
+    { name = "typing-extensions" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/e5/fe/f6430e7c38e8e7830d7ebd43ef9594ebf1f31193261636d0701d597a243c/django_http_compression-1.5.0.tar.gz", hash = "sha256:76c27173eb02e045c61f964c008db431d37d4e855333d25a92bd0899fb0c1f16", size = 11668, upload-time = "2026-11-09T22:55:21.806Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/79/da/e92cb3a9cabd87f26399989ba9e443a701683f76f0a4bddd4a992824f99e/django_http_compression-1.5.0-py3-none-any.whl", hash = "sha256:3adfc53e7167c59be9dfdd4ba22893596f8de33baadf86a93db45ef50165c8bf", size = 11980, upload-time = "2026-11-09T22:55:20.573Z" },
+]
+
+[[package]]
 name = "django-launch-editor"
 version = "1.1.0"
 source = { registry = "https://pypi.org/simple" }
@@ -133,6 +147,7 @@ dependencies = [
     { name = "django" },
     { name = "django-browser-reload" },
     { name = "django-htmx" },
+    { name = "django-http-compression" },
     { name = "django-launch-editor" },
     { name = "gunicorn" },
     { name = "markdown-it-py" },
@@ -155,6 +170,7 @@ requires-dist = [
     { name = "django" },
     { name = "django-browser-reload" },
     { name = "django-htmx", specifier = ">=1.28" },
+    { name = "django-http-compression", specifier = ">=1.5.0" },
     { name = "django-launch-editor", specifier = ">=1.1" },
     { name = "gunicorn" },
     { name = "markdown-it-py", specifier = ">=4.2" },
