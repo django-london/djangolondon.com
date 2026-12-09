@@ -44,6 +44,7 @@ INSTALLED_APPS = [
     "djangolondon",
     "django_browser_reload",
     "django_htmx",
+    "django_http_compression",
     "django.contrib.admin",
     "django.contrib.auth",
     "django.contrib.contenttypes",
@@ -53,6 +54,7 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    "django_http_compression.middleware.HttpCompressionMiddleware",
     "django_browser_reload.middleware.BrowserReloadMiddleware",
     "django.middleware.csp.ContentSecurityPolicyMiddleware",
     "django.middleware.security.SecurityMiddleware",
