@@ -1,4 +1,4 @@
-FROM python:3.14-slim
+FROM python:3.15-slim
 
 COPY --from=ghcr.io/astral-sh/uv:0.11.16 /uv /uvx /bin/
 COPY --from=litestream/litestream:latest /usr/local/bin/litestream /usr/local/bin/litestream
