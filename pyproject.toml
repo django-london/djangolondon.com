@@ -12,6 +12,7 @@ dependencies = [
   "django",
   "django-browser-reload",
   "django-htmx>=1.28",
+  "django-launch-editor>=1.1",
   "gunicorn",
   "markdown-it-py>=4.2",
   "segno>=1.6",

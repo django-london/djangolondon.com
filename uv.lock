@@ -1,5 +1,5 @@
 version = 1
-revision = 5
+revision = 3
 requires-python = "==3.14.*"
 
 [[package]]
@@ -112,6 +112,19 @@ wheels = [
 ]
 
 [[package]]
+name = "django-launch-editor"
+version = "1.1.0"
+source = { registry = "https://pypi.org/simple" }
+dependencies = [
+    { name = "django" },
+    { name = "launch-editor-py" },
+]
+sdist = { url = "https://files.pythonhosted.org/packages/17/fa/889227868a9e03f8ba095b46ca30de0b1041cb35929637c6eac058be0657/django_launch_editor-1.1.0.tar.gz", hash = "sha256:2bf9d57934fec459cb29896476a5cda48cc555a49ae7ba48bd354ce279bde38f", size = 11802, upload-time = "2026-11-08T14:25:06.485Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/ca/c8/6940c388dc08c4e4bb3f909f1392046f00babfb6ee972eb77f09c0aa67d9/django_launch_editor-1.1.0-py3-none-any.whl", hash = "sha256:769b3b713c666ddf5cccde2c67a1ff98a9675d09ae3c7040069bdf69a71f7300", size = 12839, upload-time = "2026-11-08T14:25:05.325Z" },
+]
+
+[[package]]
 name = "djangolondon-com"
 version = "0"
 source = { virtual = "." }
@@ -120,6 +133,7 @@ dependencies = [
     { name = "django" },
     { name = "django-browser-reload" },
     { name = "django-htmx" },
+    { name = "django-launch-editor" },
     { name = "gunicorn" },
     { name = "markdown-it-py" },
     { name = "segno" },
@@ -141,6 +155,7 @@ requires-dist = [
     { name = "django" },
     { name = "django-browser-reload" },
     { name = "django-htmx", specifier = ">=1.28" },
+    { name = "django-launch-editor", specifier = ">=1.1" },
     { name = "gunicorn" },
     { name = "markdown-it-py", specifier = ">=4.2" },
     { name = "segno", specifier = ">=1.6" },
@@ -153,7 +168,7 @@ dev = [
     { name = "pytest-django", specifier = ">=4.12" },
     { name = "pytest-randomly", specifier = ">=4.1" },
     { name = "time-machine", specifier = ">=3.5.1" },
-    { name = "unittest-parametrize", specifier = ">=1.9.0" },
+    { name = "unittest-parametrize", specifier = ">=1.9" },
 ]
 
 [[package]]
@@ -172,6 +187,15 @@ source = { registry = "https://pypi.org/simple" }
 sdist = { url = "https://files.pythonhosted.org/packages/72/34/14ca021ce8e5dfedc35312d08ba8bf51fdd999c576889fc2c24cb97f4f10/iniconfig-2.3.0.tar.gz", hash = "sha256:c76315c77db068650d49c5b56314774a7804df16fee4402c1f19d6d15d8c4730", size = 20503, upload-time = "2025-10-18T21:55:43.219Z" }
 wheels = [
     { url = "https://files.pythonhosted.org/packages/cb/b1/3846dd7f199d53cb17f49cba7e651e9ce294d8497c8c150530ed11865bb8/iniconfig-2.3.0-py3-none-any.whl", hash = "sha256:f631c04d2c48c52b84d0d0549c99ff3859c98df65b3101406327ecc7d53fbf12", size = 7484, upload-time = "2025-10-18T21:55:41.639Z" },
+]
+
+[[package]]
+name = "launch-editor-py"
+version = "1.3.0"
+source = { registry = "https://pypi.org/simple" }
+sdist = { url = "https://files.pythonhosted.org/packages/db/cb/a9e1ba6e858626089c88e80df32d014fec4ea7a0065be61c94e0c7316b21/launch_editor_py-1.3.0.tar.gz", hash = "sha256:9eac9b6ab31c112e1b152c894035fafc4dc9995d752b5eb5a024cb83d40ec8f6", size = 13096, upload-time = "2026-12-06T21:19:50.717Z" }
+wheels = [
+    { url = "https://files.pythonhosted.org/packages/42/5e/08d0c67620e58a36271b678c98d07a74755f7785ef1fdaf27771db94fb60/launch_editor_py-1.3.0-py3-none-any.whl", hash = "sha256:8fb6c993ebae82f81dd92d4d3900d9b1fdd1c88bfe973741f55165acaa6b53ad", size = 13439, upload-time = "2026-12-06T21:19:49.679Z" },
 ]
 
 [[package]]

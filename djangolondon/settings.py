@@ -38,6 +38,8 @@ DEBUG = os.environ.get("DEBUG", "") == "1"
 
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
+DEFAULT_EXCEPTION_REPORTER = "django_launch_editor.LaunchEditorExceptionReporter"
+
 INSTALLED_APPS = [
     "djangolondon",
     "django_browser_reload",
