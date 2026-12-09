@@ -1,0 +1,160 @@
+title = "Django Quiz 2026"
+date = 2026-12-09
+description = """
+Presented by [Adam Johnson](/speakers/adam-johnson/).
+Questions refer to the time of the meetup.
+"""
+
+[[questions]]
+text = "What is the latest version of Django?"
+choices = ["7.0", "6.1", "6.0", "27: Golden Gate"]
+answer = "b"
+explanation = """
+Django 6.1 is the latest version, as of [August 5th, 2026](https://www.djangoproject.com/weblog/2026/aug/05/django-61-released/).
+"""
+
+[[questions]]
+text = "Which new QuerySet method configures how Django fetches unloaded fields on demand?"
+choices = ["`.lazy()`", "`.defer_all()`", "`.fetch_mode()`", "`.no_n_plus_one_plz()`"]
+answer = "c"
+explanation = """
+[`QuerySet.fetch_mode()`](https://docs.djangoproject.com/en/6.1/releases/6.1/#model-field-fetch-modes) is new in Django 6.1.
+It controls what happens when you access a field that hasn't been loaded from the database yet.
+"""
+
+[[questions]]
+text = "Which fetch mode loads a missing field for *every* instance from the same QuerySet?"
+choices = ["`FETCH_PEERS`", "`FETCH_RAISE`", "`FETCH_ONE`", "`ASH_FETCHUM`"]
+answer = "a"
+explanation = """
+[`FETCH_PEERS`](https://docs.djangoproject.com/en/6.1/topics/db/fetch-modes/) works like an on-demand `prefetch_related()`, reducing most N+1 query problems to two queries:
+
+```python
+from django.db import models
+
+books = Book.objects.fetch_mode(models.FETCH_PEERS)
+for book in books:
+    print(book.author.name)
+```
+
+`FETCH_ONE` is the default, matching Django's existing behaviour.
+"""
+
+[[questions]]
+text = "Which new `on_delete` option makes the *database* perform the cascade?"
+choices = ["`models.DB_CASCADE`", "`models.SQL_CASCADE`", "`models.CASCADE`", "`models.WATERFALL`"]
+answer = "a"
+explanation = """
+Django 6.1 adds [database-level delete options](https://docs.djangoproject.com/en/6.1/releases/6.1/#database-level-delete-options-for-foreignkey-on-delete): `DB_CASCADE`, `DB_SET_NULL`, and `DB_SET_DEFAULT`.
+They use SQL's `ON DELETE` clause, so Django doesn't need to load objects before deleting them.
+As a consequence, `DB_CASCADE` doesn't trigger the `pre_delete` or `post_delete` signals.
+"""
+
+[[questions]]
+text = "What is the name of the DSF's first Executive Director?"
+choices = ["Sarah Boyce", "Jeff Triplett", "Paola Ferrario", "Thomas the Tank Engine"]
+answer = "c"
+explanation = """
+On December 1st, the DSF [welcomed Paola Ferrario](https://www.djangoproject.com/weblog/2026/dec/01/welcome-our-executive-director/) as its first Executive Director.
+She will focus on growing the resources that keep Django sustainable, and supporting the Fellows, volunteers, and contributors.
+Sarah Boyce is a Django Fellow, and Jeff Triplett posted the announcement with the DSF board.
+Thomas the Tank Engine remains busy on the Island of Sodor.
+"""
+
+[[questions]]
+text = "What is the new dictionary-based setting for configuring email backends?"
+choices = ["`MAILERS`", "`EMAIL_BACKENDS`", "`EMAILS`", "`POSTIES`"]
+answer = "a"
+explanation = """
+[`MAILERS`](https://docs.djangoproject.com/en/6.1/releases/6.1/#mailers) supports multiple email backends with different options, like `CACHES`, `DATABASES`, `STORAGES`, and `TASKS`:
+
+```python
+MAILERS = {
+    "default": {
+        "BACKEND": "django.core.mail.backends.smtp.EmailBackend",
+        "OPTIONS": {"host": "smtp.example.com", "use_tls": True},
+    },
+}
+```
+
+It will replace `EMAIL_BACKEND` and the related `EMAIL_*` settings in Django 2028.
+"""
+
+[[questions]]
+text = "Which CSS feature lets you place a tooltip next to its button without JavaScript, baseline newly available this year?"
+choices = ["Anchor positioning", "Subgrid", "Container queries", "`position: over-there`"]
+answer = "a"
+explanation = """
+[CSS anchor positioning](https://web.dev/blog/web-platform-01-2026) became available in all major browsers with Firefox 147 in January, following Chrome and Safari.
+Name an element as an anchor, then position another element relative to it:
+
+```css
+.menu-button {
+  anchor-name: --menu-button;
+}
+
+.menu {
+  position: absolute;
+  position-anchor: --menu-button;
+  top: anchor(bottom);
+  left: anchor(left);
+}
+```
+
+Combined with popovers and `<dialog>`, that covers most of what JavaScript tooltip libraries used to do.
+"""
+
+[[questions]]
+text = "Who won the 2026 Malcolm Tredinnick Memorial Prize?"
+choices = ["Simon Charette", "Carlton Gibson", "Raffaella Suardini", "Paolo Melchiorre"]
+answer = "c"
+explanation = """
+[Raffaella Suardini won the 2026 prize](https://www.djangoproject.com/weblog/2026/nov/19/malcolm-prize-awarded-to-raffaella-suardini/) for her community work, including as an admin of Djangonaut Space and a contributor to Django News.
+Carlton Gibson, Simon Charette, and Paolo Melchiorre were among the other nominees.
+"""
+
+[[questions]]
+text = "What will the feature release *after* Django 6.2 be called?"
+choices = ["Django 6.3", "Django 2028", "Django 7.0", "Django XP"]
+answer = "b"
+explanation = """
+Under [DEP 20](https://www.djangoproject.com/weblog/2026/aug/10/annual-release-cycle/), Django is moving to an annual release cycle with calendar versioning.
+After Django 6.2 LTS (April 2027) comes Django 2028 (January 2028), then Django 2029, and so on.
+Every release gets three years of support, so the “LTS” label is retired.
+Accordingly, `RemovedInDjango70Warning` [becomes `RemovedInDjango2028Warning`](https://docs.djangoproject.com/en/6.1/releases/6.1/#adopting-calendar-versioning).
+"""
+
+[[questions]]
+text = "What is the new soft keyword in Python 3.15?"
+choices = ["`lazy`", "`defer`", "`later`", "`procrastinate`"]
+answer = "a"
+explanation = """
+Python 3.15 added [explicit lazy imports](https://docs.python.org/3.15/whatsnew/3.15.html#pep-810-explicit-lazy-imports) (PEP 810), with the new `lazy` soft keyword:
+
+```python
+lazy import json
+lazy from pathlib import Path
+```
+
+The module is only loaded when the name is first used, which can speed up startup for things like management commands.
+(`procrastinate` is a Django-friendly task queue, though.)
+"""
+
+[[questions]]
+text = "Which compression format became supported in all major browsers this year?"
+choices = ["Brotli", "Zstandard", "gzip", "Middle-out"]
+answer = "b"
+explanation = """
+Safari 26.3 [added Zstandard support](https://webkit.org/blog/17798/webkit-features-for-safari-26-3/) in February, joining Chrome and Firefox, which have supported it since 2024.
+Servers can send responses with `Content-Encoding: zstd`, which typically compresses as well as Brotli, but faster.
+Python 3.14 added the [`compression.zstd`](https://docs.python.org/3/library/compression.zstd.html) module, and you can take advantage of it for your responses with the [django-http-compression](https://github.com/adamchainz/django-http-compression) package.
+"""
+
+[[questions]]
+text = "In which city will DjangoCon Europe 2027 be held?"
+choices = ["Athens, Greece", "Innsbruck, Austria", "Dublin, Ireland", "Middelfart, Denmark"]
+answer = "b"
+explanation = """
+[DjangoCon Europe 2027](https://www.djangoproject.com/weblog/2026/sep/15/djangocon-europe-2027-is-heading-to-innsbruck/) will be in Innsbruck, Austria, from February 17th to 21st, 2027.
+Bring your skis?
+"""
