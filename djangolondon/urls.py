@@ -116,4 +116,6 @@ urlpatterns = [
     path("organizers-admin/", admin.site.urls),
     # django-browser-reload (development only)
     path("__reload__/", include("django_browser_reload.urls")),
+    # django-launch-editor (development only)
+    path("__launch_editor__/", include("django_launch_editor.urls")),
 ]
