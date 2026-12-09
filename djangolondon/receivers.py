@@ -4,6 +4,7 @@ from pathlib import Path
 
 from django.conf import settings
 from django.contrib.auth.models import User
+from django.db import transaction
 from django.db.models.signals import post_migrate
 from django.dispatch import receiver
 
@@ -95,9 +96,13 @@ def load_static_data(sender, **kwargs):
         load_quiz(toml_file.stem, data)
 
 
-def load_quiz(slug: str, data: dict) -> Quiz:
+@transaction.atomic
+def load_quiz(slug: str, data: dict, *, imported: bool = True) -> Quiz:
     """
-    Create or refresh a quiz from its data file.
+    Create or refresh a quiz from its data.
+
+    Imported quizzes come from data/quizzes/. Others are uploaded with the
+    load_quiz management command, so they can be kept secret until played.
 
     Questions are matched up by position and updated in place, so that a live
     quiz’s answers survive a typo fix.
@@ -106,14 +111,14 @@ def load_quiz(slug: str, data: dict) -> Quiz:
         "title": data["title"],
         "date": data["date"],
         "description": data.get("description", "").strip(),
-        "imported": True,
+        "imported": imported,
     }
     quiz, _ = Quiz.objects.update_or_create(
         slug=slug,
         defaults=fields,
         # Imported quizzes have already been played, so are listed from the
-        # start. After that, the admin decides.
-        create_defaults={**fields, "published": True},
+        # start, whilst uploaded ones have not. After that, the admin decides.
+        create_defaults={**fields, "published": imported},
     )
 
     for order, question_data in enumerate(data["questions"], start=1):

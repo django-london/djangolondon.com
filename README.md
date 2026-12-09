@@ -60,6 +60,18 @@ To run a live quiz at a meetup:
 its multiple choice questions. Leave it unpublished, so nobody can see the
 answers early.
 
+Or write the quiz in a TOML file, in the same format as `data/quizzes/`, kept
+outside the repository so the answers stay secret. Upload it with the
+`load_quiz` management command, which creates the quiz unpublished, or updates
+it if you edit the file and run it again:
+
+```bash
+fly ssh console -C "uv run --project /app /app/manage.py load_quiz - --slug django-quiz-2026" < ~/secret/django-quiz-2026.toml
+```
+
+After the meetup, you can commit the file to `data/quizzes/`, with the same
+slug, and the next deploy will adopt the quiz.
+
 **(2)** Put `/quizzes/<slug>/screen/` up on the projector.
 It shows a QR code for the play page and the players who have joined.
 
